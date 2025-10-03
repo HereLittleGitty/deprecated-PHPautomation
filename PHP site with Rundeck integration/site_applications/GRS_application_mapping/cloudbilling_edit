@@ -1,0 +1,54 @@
+<?php
+// edit.php
+include 'config_mssql.php';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $id = $_POST['ApplicationID'];
+    $customer = $_POST['Customer'];
+    $application = $_POST['Application'];
+
+    $sql = "UPDATE Application SET Customer='$customer', Application='$application' WHERE ApplicationID=$id";
+
+    if ($conn->query($sql) === TRUE) {
+        echo "Record updated successfully";
+    } else {
+        echo "Error updating record:" . $conn->error;
+    }
+
+    $conn->close();
+    header("Location: index.php");
+    exit();
+}
+
+$id = $_GET['id'];
+$sql = "SELECT * FROM Application WHERE ApplicationID=$id";
+$result = $conn->query($sql);
+$row = $result->fetch_assoc();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Application</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="mt-5">Edit Application</h1>
+        <form method="post" action="edit.php">
+            <input type="hidden" name="ApplicationID" value="<?php echo $row['ApplicationID']; ?>">
+            <div class="form-group">
+                <label for="Customer">Customer</label>
+                <input type="text" class="form-control" id="Customer" name="Customer" value="<?php echo $row['Customer']; ?>" required>
+            </div>
+            <div class="form-group">
+                <label for="Application">Application</label>
+                <input type="text" class="form-control" id="Application" name="Application" value="<?php echo $row['Application']; ?>" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+    </div>
+</body>
+</html>

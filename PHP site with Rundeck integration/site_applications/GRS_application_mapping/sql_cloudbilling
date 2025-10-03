@@ -1,0 +1,20 @@
+CREATE TABLE Application (
+    ApplicationID INT PRIMARY KEY,
+    Customer NVARCHAR(255),
+    Application NVARCHAR(255)
+);
+
+CREATE TABLE ApplicationGroup (
+    ApplicationgroupID INT PRIMARY KEY,
+    ApplicationGroup NVARCHAR(255),
+    Description NVARCHAR(MAX)
+);
+
+CREATE TABLE ApplicationMapping (
+    ApplicationMappingID INT PRIMARY KEY,
+    ApplicationID INT,
+    ApplicationGroupID INT,
+    Opmerking NVARCHAR(MAX),
+    FOREIGN KEY (ApplicationID) REFERENCES Application(ApplicationID),
+    FOREIGN KEY (ApplicationGroupID) REFERENCES ApplicationGroup(ApplicationgroupID)
+);

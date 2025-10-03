@@ -1,0 +1,65 @@
+DROP DATABASE IF EXISTS POC_CBILLING;
+CREATE DATABASE POC_CBILLING;
+USE POC_CBILLING;
+
+CREATE TABLE Application (
+    ApplicationID INT PRIMARY KEY,
+    Customer VARCHAR(255),
+    Application VARCHAR(255)
+);
+
+CREATE TABLE ApplicationGroup (
+    ApplicationgroupID INT PRIMARY KEY,
+    ApplicationGroup VARCHAR(255),
+    Description VARCHAR(255)
+);
+
+CREATE TABLE ApplicationMapping (
+    ApplicationMappingID INT PRIMARY KEY,
+    ApplicationID INT,
+    ApplicationGroupID INT,
+    Opmerking VARCHAR(255),
+    FOREIGN KEY (ApplicationID) REFERENCES Application(ApplicationID),
+    FOREIGN KEY (ApplicationGroupID) REFERENCES ApplicationGroup(ApplicationgroupID)
+);
+
+-- Insert data into Application
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (1, 'n04', 'GoToAssist');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (2, 'd03', 'VecozoCertInstaller');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (3, 't09', 'VecozoCertInstaller');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (4, 'a02', '7zip');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (5, 'a02', 'AdobeReader');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (6, 'b01', 'Notepad++');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (7, 'c05', 'TeamViewer');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (8, 'd03', 'Zoom');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (9, 'e04', 'Slack');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (10, 'f06', 'Trello');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (11, 'g07', 'Asana');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (12, 'h08', 'Basecamp');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (13, 'i09', 'Microsoft Teams');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (14, 'j10', 'Google Meet');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (15, 'k11', 'Skype');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (16, 'l12', 'Webex');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (17, 'm13', 'Jira');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (18, 'n14', 'Confluence');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (19, 'o15', 'GitHub');
+INSERT INTO Application (ApplicationID, Customer, Application) VALUES (20, 'p16', 'GitLab');
+
+-- Insert data into ApplicationGroup
+INSERT INTO ApplicationGroup (ApplicationgroupID, ApplicationGroup, Description) VALUES (1, 'Saas-Shortcut', 'Snelkoppeling/link naar bestand, map of website');
+INSERT INTO ApplicationGroup (ApplicationgroupID, ApplicationGroup, Description) VALUES (2, 'Client', 'Installatie of packaging en distributie van software');
+INSERT INTO ApplicationGroup (ApplicationgroupID, ApplicationGroup, Description) VALUES (3, 'SaaS+SSO', 'Webapplicatie bij externe leverancier /al dan niet beveiligd met Single Sign-On');
+INSERT INTO ApplicationGroup (ApplicationgroupID, ApplicationGroup, Description) VALUES (4, 'Onderdeel van', 'Van toepassing als de hoofdapplicatie al benoemd is');
+INSERT INTO ApplicationGroup (ApplicationgroupID, ApplicationGroup, Description) VALUES (5, 'MS Office applicatie', 'Word, Excel, PowerPoint, Access, Visio, Project');
+INSERT INTO ApplicationGroup (ApplicationgroupID, ApplicationGroup, Description) VALUES (6, 'Standaard Kantoor Automatisering', 'Alle bekende Shared applicaties die we over het algemeen bij 80% of meer van onze klanten tegenkomen. Adobe Reader, UZI Beheer, Chrome, Citrix Workspace, 7-Zip, Notepad++, Office Profit Connector.
+');
+INSERT INTO ApplicationGroup (ApplicationgroupID, ApplicationGroup, Description) VALUES (7, 'Beheer', 'Tooling/groepen tbv van beheer zoals RES WorkSpace, Topdesk RAM-IT, Teamviewer RAM-IT, Citrix Director, Profile Unity, MSTSC voor leveranciers of FBer.');
+INSERT INTO ApplicationGroup (ApplicationgroupID, ApplicationGroup, Description) VALUES (8, 'PaaS', 'Applicatie die als (onderdeel van) een dienst per gebruiker wordt aangeboden. Al daar niet met licenties ( Kofax) of shared backend infrastructuur ( Microhis ).');
+INSERT INTO ApplicationGroup (ApplicationgroupID, ApplicationGroup, Description) VALUES (9, 'Driver', 'Printer driver, werkplek driver (video o.i.d.). Zodra er ook Configuratiesoftware bij zit die updates krijgt en die gebruikers ook moeten kunnen aanroepen valt het wel onder Client.');
+
+-- Insert data into ApplicationMapping
+INSERT INTO ApplicationMapping (ApplicationMappingID, ApplicationID, ApplicationGroupID, Opmerking) VALUES (1, 1, 2, NULL);
+INSERT INTO ApplicationMapping (ApplicationMappingID, ApplicationID, ApplicationGroupID, Opmerking) VALUES (2, 2, 3, NULL);
+INSERT INTO ApplicationMapping (ApplicationMappingID, ApplicationID, ApplicationGroupID, Opmerking) VALUES (3, 3, 2, NULL);
+INSERT INTO ApplicationMapping (ApplicationMappingID, ApplicationID, ApplicationGroupID, Opmerking) VALUES (4, 4, 5, NULL);
+INSERT INTO ApplicationMapping (ApplicationMappingID, ApplicationID, ApplicationGroupID, Opmerking) VALUES (5, 5, 3, NULL);
